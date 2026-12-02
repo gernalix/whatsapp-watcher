@@ -79,3 +79,10 @@ The in-page panel uses a private closed shadow root and accepts genuine input ev
 - `content.js` — WhatsApp DOM watcher and compact control panel.
 - `background.js` — desktop notification bridge.
 - `icon128.png` — local extension/notification icon.
+
+## Procedura per agenti
+
+1. **Prepara.** Apri `AGENTS.md` e `project-capsule.yaml` nella radice; verifica con `git status --short --branch` e `git rev-parse HEAD` quale sorgente stai leggendo.
+2. **Esegui.** Con le fixture riproduci selezione della chat, cambio di chat e transizione del solo ultimo messaggio uscente. Distingui stato nel content script e notifica del service worker. Se è richiesta una prova reale, usa la scheda prevista e conferma una sola notifica locale per la transizione selezionata senza inviare messaggi di prova senza autorizzazione.
+3. **Valida.** Per una modifica esegui `mv-workflow plan --base origin/<ramo-canonico>` e `mv-workflow check --mapped --base origin/<ramo-canonico>` da quel worktree. Sostituisci `<ramo-canonico>` con il ramo indicato dal progetto. Se il piano segnala un percorso senza verifica, esegui il controllo pertinente definito nella capsula e registra il motivo della scelta. Per una regressione generale usa `mv-workflow check --select test_full`.
+4. **Registra.** Registra SHA, comando, exit code e prova osservata. Usa `PASS_LOCAL` per i controlli riusciti su Fedora. Riporta a parte il riscontro operativo eventualmente richiesto e il punto esatto da cui riprendere in caso di blocco.
