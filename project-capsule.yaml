@@ -184,7 +184,7 @@ references:
   megavault: /home/daniele/MegaVault/megavault.sqlite
   c2: Historical-only format reference; no runtime or lifecycle dependency.
 freshness:
-  reviewed_commit: 5d46849eb625f04eb7e786386a3967b8995ce120
+  reviewed_commit: 423ac154e31cfe92271c5e36cb3d7be30a166cab
   watch_paths:
   - manifest.json
   - content.js
@@ -203,6 +203,8 @@ validation_hooks:
   cwd: .
   safe: true
 change_verification:
+- paths: ["README.md"]
+  commands: [lint]
 - paths:
   - project-capsule.yaml
   - AGENTS.md
